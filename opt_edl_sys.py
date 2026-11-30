@@ -62,7 +62,7 @@ if __name__=='__main__':
 
     # initial guess
     # parachute diam, wheel radius, chassis mass, gear diam, fuel mass
-    x0 = np.array([14.004061, 0.578922, 250.148937, 0.050000, 150.932929]) 
+    x0 = np.array([14.4308585867902348, 0.7, 251.8156491156297534, 0.0500387283637038, 243.0323510701452676]) 
 
     # lambda for the objective function
     obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
@@ -104,10 +104,11 @@ if __name__=='__main__':
     ###############################################################################
     #call the trust-constr optimizer --------------------------------------------#
     # options = {'maxiter': 500, 
-    #             # 'initial_constr_penalty' : 5.0,
+    #             'initial_constr_penalty' : 5.0,
     #             # 'initial_barrier_parameter' : 1.0,
     #             'verbose' : 3,
-    #             'disp' : True}
+    #             'disp' : True,
+    #             'finite_diff_rel_step': 1e-5}
     # res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint, 
     #                 options=options, bounds=bounds)
     # end call to the trust-constr optimizer -------------------------------------#
@@ -116,7 +117,8 @@ if __name__=='__main__':
     ###############################################################################
     # call the SLSQP optimizer ---------------------------------------------------#
     # options = {'maxiter': 50,
-    #             'disp' : True}
+    #             'disp' : True,
+    #             'finite_diff_rel_step': 1e-5}
     # res = minimize(obj_f, x0, method='SLSQP', constraints=ineq_cons, bounds=bounds,
     #                 options=options, callback=callbackF)
     # end call to the SLSQP optimizer --------------------------------------------#
@@ -124,9 +126,9 @@ if __name__=='__main__':
 
     ###############################################################################
     # call the differential evolution optimizer ----------------------------------#
-    popsize=5 # define the population size
-    maxiter=500 # define the maximum number of iterations
-    res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=3, polish = False, x0=x0, init='sobol') 
+    # popsize=5 # define the population size
+    # maxiter=500 # define the maximum number of iterations
+    # res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=3, polish = False, x0=x0, init='sobol') 
     # end call the differential evolution optimizer ------------------------------#
     ###############################################################################
 
@@ -151,14 +153,14 @@ if __name__=='__main__':
     ###############################################################################
 
     # check if we have a feasible solution
-    c = constraints_edl_system(res.x,edl_system,planet,mission_events,tmax,experiment,
+    c = constraints_edl_system(x0,edl_system,planet,mission_events,tmax,experiment,
                             end_event,min_strength,max_rover_velocity,max_cost,
                             max_batt_energy_per_meter)
     print(c)
     feasible = np.max(c - np.zeros(len(c))) <= 0
     if feasible:
-        xbest = res.x
-        fbest = res.fun
+        xbest = x0
+        fbest = obj_f(x0)
     else:  # nonsense to let us know this did not work
         xbest = [99999, 99999, 99999, 99999, 99999]
         fval = [99999]
@@ -184,7 +186,7 @@ if __name__=='__main__':
     # These lines save your design for submission for the rover competition.
     # You will want to change them to match your team information.
 
-    edl_system['team_name'] = 'FunTeamName'  # change this to something fun for your team (or just your team number)
+    edl_system['team_name'] = 'TexasAimbots'  # change this to something fun for your team (or just your team number)
     edl_system['team_number'] = 14    # change this to your assigned team number (also change it below when saving your pickle file)
 
     # This will create a file that you can submit as your competition file.

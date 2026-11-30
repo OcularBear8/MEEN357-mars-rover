@@ -75,9 +75,9 @@ def define_motor(motor, motor_type):
 
     return motor
 
-motor_types = ['base','base_he','torque','torque_he','speed','speed_he']
-line_markers = ['b-','b--','r-','r--','g-','g--']
-markers = ['bo','bo','ro','ro','go','go']
+motor_types = ['base_he','torque_he','speed_he']
+line_markers = ['b--','r--','g--']
+markers = ['bo','ro','go']
 
 
 fig, ax1 = plt.subplots()
