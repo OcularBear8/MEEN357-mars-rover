@@ -24,7 +24,7 @@ if __name__=='__main__':
     mission_events = define_mission_events()
     edl_system = define_chassis(edl_system,'magnesium')
     edl_system = define_motor(edl_system,'speed_he')
-    edl_system = define_batt_pack(edl_system,'NiMH', 12)
+    edl_system = define_batt_pack(edl_system,'NiMH', 16)
     tmax = 5000
 
     # Overrides what might be in the loaded data to establish our desired
@@ -35,7 +35,7 @@ if __name__=='__main__':
     edl_system['parachute']['ejected'] = False   # and still attached
     edl_system['rover']['on_ground'] = False # the rover has not yet landed
 
-    experiment, end_event = experiment1()
+    experiment, end_event = experiment2()
 
     # constraints
     max_rover_velocity = -1  # this is during the landing phase
@@ -62,7 +62,7 @@ if __name__=='__main__':
 
     # initial guess
     # parachute diam, wheel radius, chassis mass, gear diam, fuel mass
-    x0 = np.array([14.0891569732316, 0.692984469991487, 258.7914373216322, 0.05071382253912797, 230.5167817909423]) 
+    x0 = np.array([14.0891569732316, 0.692984469991487, 258.7914373216322, 0.05071382253912797, 230.5167817909423])
 
     # lambda for the objective function
     obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
@@ -103,13 +103,13 @@ if __name__=='__main__':
 
     ###############################################################################
     #call the trust-constr optimizer --------------------------------------------#
-    # options = {'maxiter': 500, 
+    # options = {'maxiter': 500,
     #             'initial_constr_penalty' : 5.0,
     #             # 'initial_barrier_parameter' : 1.0,
     #             'verbose' : 3,
     #             'disp' : True,
     #             'finite_diff_rel_step': 1e-5}
-    # res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint, 
+    # res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint,
     #                 options=options, bounds=bounds)
     # end call to the trust-constr optimizer -------------------------------------#
     ###############################################################################
@@ -128,7 +128,7 @@ if __name__=='__main__':
     # call the differential evolution optimizer ----------------------------------#
     # popsize=5 # define the population size
     # maxiter=500 # define the maximum number of iterations
-    # res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=3, polish = False, x0=x0, init='sobol') 
+    # res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=3, polish = False, x0=x0, init='sobol')
     # end call the differential evolution optimizer ------------------------------#
     ###############################################################################
 
@@ -214,8 +214,8 @@ if __name__=='__main__':
     print('Optimized rocket fuel mass     = {:.16f} [kg]'.format(xbest[4]))
     print('Time to complete EDL mission   = {:.16f} [s]'.format(time_edl))
     print('Rover velocity at landing      = {:.16f} [m/s]'.format(edl_system['rover_touchdown_speed']))
-    print('Optimized wheel radius         = {:.16f} [m]'.format(xbest[1])) 
-    print('Optimized d2                   = {:.16f} [m]'.format(xbest[3])) 
+    print('Optimized wheel radius         = {:.16f} [m]'.format(xbest[1]))
+    print('Optimized d2                   = {:.16f} [m]'.format(xbest[3]))
     print('Optimized chassis mass         = {:.16f} [kg]'.format(xbest[2]))
     print('Time to complete rover mission = {:.16f} [s]'.format(time_rover))
     print('Time to complete mission       = {:.16f} [s]'.format(total_time))
