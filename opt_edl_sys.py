@@ -24,7 +24,7 @@ if __name__=='__main__':
     mission_events = define_mission_events()
     edl_system = define_chassis(edl_system,'magnesium')
     edl_system = define_motor(edl_system,'speed_he')
-    edl_system = define_batt_pack(edl_system,'NiMH', 6)
+    edl_system = define_batt_pack(edl_system,'NiMH', 12)
     tmax = 5000
 
     # Overrides what might be in the loaded data to establish our desired
@@ -62,7 +62,7 @@ if __name__=='__main__':
 
     # initial guess
     # parachute diam, wheel radius, chassis mass, gear diam, fuel mass
-    x0 = np.array([14.4308585867902348, 0.7, 251.8156491156297534, 0.0500387283637038, 243.0323510701452676]) 
+    x0 = np.array([14.0891569732316, 0.692984469991487, 258.7914373216322, 0.05071382253912797, 230.5167817909423]) 
 
     # lambda for the objective function
     obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
