@@ -25,3 +25,19 @@ def experiment1():
     
     return experiment, end_event
 
+
+def experiment2():
+    experiment = {'time_range': np.array([0, 20000]),
+                  'initial_conditions': np.array([0.3125, 0]),
+                  'alpha_dist': np.array([0, 100, 200, 300, 400, 500, 600, 700, 800, 900, 1000]),
+                  'alpha_deg': np.array([20.55, 10.55, 15.77, 5.478, \
+                                         0.511, 20.99, 30.555, 20.444, \
+                                         45.055, 30.444, 10.333]),
+                  'Crr': 0.1}
+
+    # Below are default values for example only:
+    end_event = {'max_distance': 1000,
+                 'max_time': 5000,
+                 'min_velocity': 0.01}
+
+    return experiment, end_event

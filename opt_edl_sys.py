@@ -35,7 +35,7 @@ if __name__=='__main__':
     edl_system['parachute']['ejected'] = False   # and still attached
     edl_system['rover']['on_ground'] = False # the rover has not yet landed
 
-    experiment, end_event = experiment1()
+    experiment, end_event = experiment2()
 
     # constraints
     max_rover_velocity = -1  # this is during the landing phase
@@ -103,13 +103,13 @@ if __name__=='__main__':
 
     ###############################################################################
     #call the trust-constr optimizer --------------------------------------------#
-    options = {'maxiter': 500,
-                # 'initial_constr_penalty' : 5.0,
-                # 'initial_barrier_parameter' : 1.0,
-                'verbose' : 3,
-                'disp' : True}
-    res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint,
-                    options=options, bounds=bounds)
+    # options = {'maxiter': 500,
+    #             # 'initial_constr_penalty' : 5.0,
+    #             # 'initial_barrier_parameter' : 1.0,
+    #             'verbose' : 3,
+    #             'disp' : True}
+    # res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint,
+    #                 options=options, bounds=bounds)
     # end call to the trust-constr optimizer -------------------------------------#
     ###############################################################################
 
@@ -124,9 +124,9 @@ if __name__=='__main__':
 
     ###############################################################################
     # call the differential evolution optimizer ----------------------------------#
-    # popsize=5 # define the population size
-    # maxiter=100 # define the maximum number of iterations
-    # res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, x0=x0, init='sobol', workers=-1)
+    popsize=5 # define the population size
+    maxiter=50 # define the maximum number of iterations
+    res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, x0=x0, init='sobol')
     # end call the differential evolution optimizer ------------------------------#
     ###############################################################################
 
