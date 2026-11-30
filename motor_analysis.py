@@ -75,16 +75,16 @@ def define_motor(motor, motor_type):
 
     return motor
 
-motor_types = ['base','base_he','torque','torque_he','speed','speed_he']
-line_markers = ['b-','b--','r-','r--','g-','g--']
-markers = ['bo','bo','ro','ro','go','go']
+motor_types = ['base_he','torque_he','speed_he']
+line_markers = ['b--','r--','g--']
+markers = ['bo','ro','go']
 
 
 fig, ax1 = plt.subplots()
 ax2 = ax1.twinx()
 
 for i in range(len(motor_types)):
-    motor_test = define_motor(motor_base,motor_types[i])
+    motor_test = define_motor({**motor_base}, motor_types[i])
 
     X = np.linspace(0,motor_test['torque_stall'],50)  # torque
     Y1 = (motor_test['torque_stall']-X)*motor_test['speed_noload']/(motor_test['torque_stall']-motor_test['torque_noload']) # speed

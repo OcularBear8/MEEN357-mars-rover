@@ -62,7 +62,7 @@ if __name__=='__main__':
 
     # initial guess
     # parachute diam, wheel radius, chassis mass, gear diam, fuel mass
-    x0 = np.array([14, .6, 250, 0.09, 150])
+    x0 = np.array([14.0891569732316, 0.692984469991487, 258.7914373216322, 0.05071382253912797, 230.5167817909423])
 
     # lambda for the objective function
     obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
@@ -104,10 +104,11 @@ if __name__=='__main__':
     ###############################################################################
     #call the trust-constr optimizer --------------------------------------------#
     # options = {'maxiter': 500,
-    #             # 'initial_constr_penalty' : 5.0,
+    #             'initial_constr_penalty' : 5.0,
     #             # 'initial_barrier_parameter' : 1.0,
     #             'verbose' : 3,
-    #             'disp' : True}
+    #             'disp' : True,
+    #             'finite_diff_rel_step': 1e-5}
     # res = minimize(obj_f, x0, method='trust-constr', constraints=nonlinear_constraint,
     #                 options=options, bounds=bounds)
     # end call to the trust-constr optimizer -------------------------------------#
@@ -116,7 +117,8 @@ if __name__=='__main__':
     ###############################################################################
     # call the SLSQP optimizer ---------------------------------------------------#
     # options = {'maxiter': 50,
-    #             'disp' : True}
+    #             'disp' : True,
+    #             'finite_diff_rel_step': 1e-5}
     # res = minimize(obj_f, x0, method='SLSQP', constraints=ineq_cons, bounds=bounds,
     #                 options=options, callback=callbackF)
     # end call to the SLSQP optimizer --------------------------------------------#
@@ -124,9 +126,9 @@ if __name__=='__main__':
 
     ###############################################################################
     # call the differential evolution optimizer ----------------------------------#
-    popsize=5 # define the population size
-    maxiter=50 # define the maximum number of iterations
-    res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=True, polish = False, x0=x0, init='sobol')
+    # popsize=5 # define the population size
+    # maxiter=500 # define the maximum number of iterations
+    # res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=3, polish = False, x0=x0, init='sobol')
     # end call the differential evolution optimizer ------------------------------#
     ###############################################################################
 
@@ -151,14 +153,14 @@ if __name__=='__main__':
     ###############################################################################
 
     # check if we have a feasible solution
-    c = constraints_edl_system(res.x,edl_system,planet,mission_events,tmax,experiment,
+    c = constraints_edl_system(x0,edl_system,planet,mission_events,tmax,experiment,
                             end_event,min_strength,max_rover_velocity,max_cost,
                             max_batt_energy_per_meter)
     print(c)
     feasible = np.max(c - np.zeros(len(c))) <= 0
     if feasible:
-        xbest = res.x
-        fbest = res.fun
+        xbest = x0
+        fbest = obj_f(x0)
     else:  # nonsense to let us know this did not work
         xbest = [99999, 99999, 99999, 99999, 99999]
         fval = [99999]
@@ -184,7 +186,7 @@ if __name__=='__main__':
     # These lines save your design for submission for the rover competition.
     # You will want to change them to match your team information.
 
-    edl_system['team_name'] = 'FunTeamName'  # change this to something fun for your team (or just your team number)
+    edl_system['team_name'] = 'TexasAimbots'  # change this to something fun for your team (or just your team number)
     edl_system['team_number'] = 14    # change this to your assigned team number (also change it below when saving your pickle file)
 
     # This will create a file that you can submit as your competition file.
@@ -208,19 +210,19 @@ if __name__=='__main__':
 
     print('----------------------------------------')
     print('----------------------------------------')
-    print('Optimized parachute diameter   = {:.6f} [m]'.format(xbest[0]))
-    print('Optimized rocket fuel mass     = {:.6f} [kg]'.format(xbest[4]))
-    print('Time to complete EDL mission   = {:.6f} [s]'.format(time_edl))
-    print('Rover velocity at landing      = {:.6f} [m/s]'.format(edl_system['rover_touchdown_speed']))
-    print('Optimized wheel radius         = {:.6f} [m]'.format(xbest[1]))
-    print('Optimized d2                   = {:.6f} [m]'.format(xbest[3]))
-    print('Optimized chassis mass         = {:.6f} [kg]'.format(xbest[2]))
-    print('Time to complete rover mission = {:.6f} [s]'.format(time_rover))
-    print('Time to complete mission       = {:.6f} [s]'.format(total_time))
-    print('Average velocity               = {:.6f} [m/s]'.format(edl_system['rover']['telemetry']['average_velocity']))
-    print('Distance traveled              = {:.6f} [m]'.format(edl_system['rover']['telemetry']['distance_traveled']))
-    print('Battery energy per meter       = {:.6f} [J/m]'.format(edl_system['rover']['telemetry']['energy_per_distance']))
-    print('Total cost                     = {:.6f} [$]'.format(edl_system_total_cost))
+    print('Optimized parachute diameter   = {:.16f} [m]'.format(xbest[0]))
+    print('Optimized rocket fuel mass     = {:.16f} [kg]'.format(xbest[4]))
+    print('Time to complete EDL mission   = {:.16f} [s]'.format(time_edl))
+    print('Rover velocity at landing      = {:.16f} [m/s]'.format(edl_system['rover_touchdown_speed']))
+    print('Optimized wheel radius         = {:.16f} [m]'.format(xbest[1]))
+    print('Optimized d2                   = {:.16f} [m]'.format(xbest[3]))
+    print('Optimized chassis mass         = {:.16f} [kg]'.format(xbest[2]))
+    print('Time to complete rover mission = {:.16f} [s]'.format(time_rover))
+    print('Time to complete mission       = {:.16f} [s]'.format(total_time))
+    print('Average velocity               = {:.16f} [m/s]'.format(edl_system['rover']['telemetry']['average_velocity']))
+    print('Distance traveled              = {:.16f} [m]'.format(edl_system['rover']['telemetry']['distance_traveled']))
+    print('Battery energy per meter       = {:.16f} [J/m]'.format(edl_system['rover']['telemetry']['energy_per_distance']))
+    print('Total cost                     = {:.16f} [$]'.format(edl_system_total_cost))
     print('----------------------------------------')
     print('----------------------------------------')
 
