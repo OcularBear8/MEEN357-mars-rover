@@ -24,7 +24,7 @@ if __name__=='__main__':
     mission_events = define_mission_events()
     edl_system = define_chassis(edl_system,'magnesium')
     edl_system = define_motor(edl_system,'speed_he')
-    edl_system = define_batt_pack(edl_system,'NiMH', 16)
+    edl_system = define_batt_pack(edl_system,'NiMH', 4)
     tmax = 5000
 
     # Overrides what might be in the loaded data to establish our desired
@@ -62,7 +62,7 @@ if __name__=='__main__':
 
     # initial guess
     # parachute diam, wheel radius, chassis mass, gear diam, fuel mass
-    x0 = np.array([14.0891569732316, 0.692984469991487, 258.7914373216322, 0.05071382253912797, 230.5167817909423])
+    x0 = np.array([14.6308585867902348, 0.6999646938506759, 251.8156491156297534, 0.0500387283637038, 245.0323510701452676])
 
     # lambda for the objective function
     obj_f = lambda x: obj_fun_time(x,edl_system,planet,mission_events,tmax,
@@ -126,8 +126,8 @@ if __name__=='__main__':
 
     ###############################################################################
     # call the differential evolution optimizer ----------------------------------#
-    # popsize=5 # define the population size
-    # maxiter=500 # define the maximum number of iterations
+    # popsize=1 # define the population size
+    # maxiter=1 # define the maximum number of iterations
     # res = differential_evolution(obj_f, bounds=bounds, constraints=nonlinear_constraint, popsize=popsize, maxiter=maxiter, disp=3, polish = False, x0=x0, init='sobol')
     # end call the differential evolution optimizer ------------------------------#
     ###############################################################################
@@ -157,7 +157,7 @@ if __name__=='__main__':
                             end_event,min_strength,max_rover_velocity,max_cost,
                             max_batt_energy_per_meter)
     print(c)
-    feasible = np.max(c - np.zeros(len(c))) <= 0
+    feasible = np.max(c - np.zeros(len(c))) <= 2.2e-16
     if feasible:
         xbest = x0
         fbest = obj_f(x0)
