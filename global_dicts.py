@@ -3,7 +3,7 @@ import numpy as np
 rover = {
     "wheel_assembly": {
         "wheel": {
-            "radius": 0.3, # meter
+            "radius": 0.6902414880050551, # meter
             "mass": 1.0 # kilogram
         },
         
@@ -25,7 +25,7 @@ rover = {
     },
     
     "chassis": {
-        "mass": 659 # kilogram
+        "mass": 251.1950044927008321 # kilogram
     },
     
     "science_payload": {

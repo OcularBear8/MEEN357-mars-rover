@@ -1,6 +1,6 @@
 import pickle
 
-with open('FA25_SecYY_TeamXX_candidate.pickle', 'rb') as file:
+with open('FA26_Sec502_Team14.pickle', 'rb') as file:
     data = pickle.load(file)
 
 print(data)
